@@ -11,7 +11,7 @@ import {
     CERTIFICATIONS,
 } from "../data/siteData";
 import { GoMarkGithub } from "react-icons/go";
-import { FaFacebookF, FaInstagram, FaTelegramPlane, FaLinkedin, FaFileCode, FaPlay, FaRegCalendarAlt, FaArrowRight } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaTelegramPlane, FaLinkedin, FaFileCode, FaPlay, FaRegCalendarAlt, FaArrowRight, FaRegCopy, FaCheck } from "react-icons/fa";
 import { SiCodesandbox } from "react-icons/si";
 import moment from "moment";
 
@@ -32,13 +32,35 @@ export function BrandIcons() {
 }
 
 export function Contact() {
+    const [copied, setCopied] = React.useState(false);
+
+    const handleCopyEmail = () => {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(PROFILE.emails.primary);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        }
+    };
+
     return <>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-slate-800 dark:text-slate-300 text-sm font-bold w-full max-w-2xl">
             <div className="flex flex-col items-start sm:items-center">
                 <span className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-semibold mb-1">Email</span>
-                <a href={`mailto:${PROFILE.emails.primary}`} className="hover:text-orange-500 transition-colors duration-200">
-                    <span translate="no" className="text-sm md:text-base font-bold">{PROFILE.emails.primary}</span>
-                </a>
+                <div className="flex items-center gap-2">
+                    <a href={`mailto:${PROFILE.emails.primary}`} className="hover:text-orange-500 transition-colors duration-200">
+                        <span translate="no" className="text-sm md:text-base font-bold">{PROFILE.emails.primary}</span>
+                    </a>
+                    <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        title="Salin email"
+                        aria-label="Salin alamat email"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-slate-200 dark:bg-gray-700 text-slate-700 dark:text-gray-200 hover:bg-orange-500 hover:text-white transition-colors duration-200"
+                    >
+                        {copied ? <FaCheck className="text-emerald-400" /> : <FaRegCopy />}
+                        <span>{copied ? "Tersalin!" : "Salin"}</span>
+                    </button>
+                </div>
             </div>
             <div className="flex flex-col items-start sm:items-center">
                 <span className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-semibold mb-1">Lokasi</span>
@@ -91,8 +113,19 @@ export function Images(props) {
 
 export function Card(props) {
     const projects = Variable.Projects;
+    const q = (props.query || "").toLowerCase().trim();
+    const activeFilter = (props.filter || "Semua").toLowerCase();
 
-    const filteredArray = projects.filter( obj => obj.title.toLowerCase().indexOf(props.query.toLowerCase()) > -1 );
+    const filteredArray = projects.filter((obj) => {
+        const haystack = `${obj.title} ${obj.description} ${obj.env} ${obj.framework}`.toLowerCase();
+        const matchesQuery = !q || haystack.indexOf(q) > -1;
+        const matchesFilter = activeFilter === "semua" || haystack.indexOf(activeFilter) > -1;
+        return matchesQuery && matchesFilter;
+    });
+
+    if (filteredArray.length === 0) {
+        return <div className="col-span-full text-center py-10 text-sm text-slate-500 dark:text-gray-400">Tidak ada proyek yang cocok dengan pencarian Anda.</div>;
+    }
 
     return <>
         {filteredArray.map(function(data, index) {

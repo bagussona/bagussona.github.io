@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Link, Route, Routes, Navigate} from 'react-router-dom';
+import { BrowserRouter as Router, Link, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { MdLightMode, MdDarkMode, MdArticle, MdHome } from "react-icons/md";
 import { GoBriefcase, GoMarkGithub } from "react-icons/go";
 import { BsFillRssFill } from "react-icons/bs";
@@ -20,6 +20,45 @@ function getInitialTheme() {
   return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
+}
+
+function NavLinks() {
+  const { pathname } = useLocation();
+  const navItems = [
+    { to: "/", label: "BERANDA", icon: <MdHome />, iconClass: "text-lg" },
+    { to: "/cv", label: "CV", icon: <BsFillRssFill />, iconClass: "text-sm" },
+    { to: "/projects", label: "PROYEK", icon: <GoBriefcase />, iconClass: "text-lg" },
+    { to: "/repos", label: "REPO", icon: <GoMarkGithub />, iconClass: "text-lg" },
+  ];
+
+  return (
+    <div className="z-20 md:top-0 md:relative bg-white dark:bg-gray-800 shadow-[0_0_30px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_0_30px_-15px_rgba(0,0,0,1)] md:shadow-none flex items-baseline text-center justify-end px-4 sm:px-6 lg:px-8 fixed inset-x-0 bottom-0 transition-colors duration-200">
+      {navItems.map((item) => {
+        const isActive = pathname === item.to;
+        return (
+          <Link
+            key={item.to}
+            to={item.to}
+            className={`w-full h-16 md:w-24 md:h-8 flex flex-col items-center justify-center px-3 py-2 rounded-md transition-colors duration-200 ${
+              isActive
+                ? "text-orange-500 bg-orange-500/10 dark:text-orange-400 dark:bg-orange-500/15 font-bold"
+                : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white"
+            }`}
+          >
+            <span className={`md:hidden ${item.iconClass} font-bold mb-1`}>{item.icon}</span>
+            <span className="text-sm font-medium mt-1">{item.label}</span>
+          </Link>
+        );
+      })}
+      <a
+        href={PROFILE.blogUrl}
+        className="w-full h-16 md:w-24 md:h-8 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white px-3 py-2 rounded-md transition-colors duration-200"
+      >
+        <span className="md:hidden text-lg font-bold mb-1"><MdArticle /></span>
+        <span className="text-sm font-medium mt-1">BLOG </span>
+      </a>
+    </div>
+  );
 }
 
 function App() {
@@ -67,28 +106,7 @@ function App() {
               </div>
               
               <div className="flex flex-row order-3 items-center justify-between">
-                <div className="z-20 md:top-0 md:relative bg-white dark:bg-gray-800 shadow-[0_0_30px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_0_30px_-15px_rgba(0,0,0,1)] md:shadow-none flex items-baseline text-center justify-end px-4 sm:px-6 lg:px-8 fixed inset-x-0 bottom-0 transition-colors duration-200">
-                  <Link to="/" className="w-full h-16 md:w-24 md:h-8 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white px-3 py-2 rounded-md">
-                    <span className="md:hidden text-lg font-bold mb-1"><MdHome/></span>
-                      <span className="text-sm font-medium mt-1">BERANDA</span>
-                  </Link>
-                  <Link to="/cv" className="w-full h-16 md:w-24 md:h-8 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white px-3 py-2 rounded-md">
-                    <span className="md:hidden text-sm font-bold mb-1"><BsFillRssFill/></span>
-                        <span className="text-sm font-medium mt-1">CV</span>
-                  </Link>
-                  <Link to="/projects" className="w-full h-16 md:w-24 md:h-8 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white px-3 py-2 rounded-md">
-                    <span className="md:hidden text-lg font-bold mb-1"><GoBriefcase/></span>
-                        <span className="text-sm font-medium mt-1">PROYEK</span>
-                  </Link>
-                  <Link to="/repos" className="w-full h-16 md:w-24 md:h-8 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white px-3 py-2 rounded-md">
-                    <span className="md:hidden text-lg font-bold mb-1"><GoMarkGithub/></span>
-                        <span className="text-sm font-medium mt-1">REPO</span>
-                  </Link>
-                  <a href={PROFILE.blogUrl} className="w-full h-16 md:w-24 md:h-8 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white px-3 py-2 rounded-md">
-                    <span className="md:hidden text-lg font-bold mb-1"><MdArticle/></span>
-                        <span className="text-sm font-medium mt-1">BLOG </span>
-                  </a>
-                </div>
+                <NavLinks />
 
                 <div className="flex order-2 items-center gap-1">
                   <button

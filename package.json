@@ -2,7 +2,7 @@
   "name": "bagussona.github.io",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://bagussona.github.io",
+  "homepage": "/",
   "dependencies": {
     "moment": "^2.29.4",
     "react": "^17.0.2",
