@@ -60,12 +60,16 @@ export const EDUCATION = [
     period: "2013 - 2016",
     detail: "2013 - 2016 | Teknik Komputer dan Jaringan",
   },
-  {
-    school: "UNIVERSITAS TERBUKA (UT)",
-    major: "S1 - Sistem Informasi",
-    period: "2027 - Sekarang",
-    detail: "2027 - Sekarang | S1 Sistem Informasi",
-  },
+  ...(new Date().getFullYear() >= 2027
+    ? [
+        {
+          school: "UNIVERSITAS TERBUKA (UT)",
+          major: "S1 - Sistem Informasi",
+          period: "2027 - Sekarang",
+          detail: "2027 - Sekarang | S1 Sistem Informasi",
+        },
+      ]
+    : []),
 ];
 
 export const CERTIFICATIONS = [
