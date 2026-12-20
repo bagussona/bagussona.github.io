@@ -19,7 +19,7 @@ export const PROFILE = {
     "Software Engineer dengan fokus pada pengembangan sistem informasi bisnis, REST API lintas platform (web & mobile), serta integrasi perangkat keras. Terbiasa menangani pengembangan end-to-end mulai dari arsitektur back-end, basis data, hingga antarmuka front-end.",
   location: "Bandung, Indonesia",
   githubUsername: "bagussona",
-  blogUrl: "https://bagussona.github.io/blog/",
+  blogUrl: `https://${getSiteHost()}/blog/`,
   emails: {
     primary: "bagus.sonarangga@mutif.id",
     secondary: "bagussona87@gmail.com",
